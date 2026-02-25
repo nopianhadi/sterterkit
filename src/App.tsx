@@ -2,6 +2,7 @@
 
 import { useContext } from 'react';
 import { CustomizerContext } from 'src/context/CustomizerContext';
+import { AuthProvider } from './context/AuthContext';
 import { ThemeSettings } from './theme/Theme';
 import RTL from './layouts/full/shared/customizer/RTL';
 import { CssBaseline, ThemeProvider } from '@mui/material';
@@ -16,8 +17,10 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <RTL direction={activeDir}>
-        <CssBaseline />
-        <RouterProvider router={router} />
+        <AuthProvider>
+          <CssBaseline />
+          <RouterProvider router={router} />
+        </AuthProvider>
       </RTL>
     </ThemeProvider>
   );

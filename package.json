@@ -4,10 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "concurrently \"npm run server:dev\" \"vite\"",
+    "server:dev": "nodemon --exec tsx server/index.ts",
+    "server:build": "tsc --project tsconfig.server.json",
+    "build": "tsc && vite build && npm run server:build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:push": "drizzle-kit push:pg",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@emotion/cache": "^11.11.0",
@@ -19,8 +23,17 @@
     "@mui/material": "^7.0.1",
     "@svgr/rollup": "8.1.0",
     "@tabler/icons-react": "^2.39.0",
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "drizzle-orm": "^0.28.1",
+    "express": "^4.18.2",
+    "express-async-errors": "^3.1.1",
     "i18next": "^23.5.1",
+    "jsonwebtoken": "^9.1.2",
     "lodash": "^4.17.21",
+    "pg": "^8.11.3",
     "react": "19.0.0-rc-02c0e824-20241028",
     "react-dom": "19.0.0-rc-02c0e824-20241028",
     "react-helmet": "^6.1.0",
@@ -30,16 +43,25 @@
     "simplebar": "^6.2.7",
     "simplebar-react": "^3.2.4",
     "stylis-plugin-rtl": "^2.1.1",
-    "yup": "^0.32.11"
+    "yup": "^0.32.11",
+    "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "22.10.1",
     "@types/react": "19.0.1",
     "@types/react-dom": "^19.0.1",
     "@types/react-helmet": "^6.1.11",
     "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^8.2.2",
+    "drizzle-kit": "^0.19.13",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "nodemon": "^3.0.2",
+    "tsx": "^4.7.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }
